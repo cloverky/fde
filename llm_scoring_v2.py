@@ -10,7 +10,7 @@ from llm_scoring import SAMPLE_INQUIRIES  # v1과 동일한 예제 사용
 
 load_dotenv()
 
-client = anthropic.Anthropic(api_key=os.environ["CLAUDE_API_KEY"])
+client = anthropic.Anthropic(api_key=os.environ["ANTHROPIC_API_KEY"])
 
 SYSTEM_PROMPT = """# 역할
 당신은 IT 헬프데스크 문의의 정보 완성도를 평가하는 심사 담당자입니다.

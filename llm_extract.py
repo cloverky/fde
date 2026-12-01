@@ -6,7 +6,7 @@ from dotenv import load_dotenv
 
 load_dotenv()
 
-client = anthropic.Anthropic(api_key=os.environ["CLAUDE_API_KEY"])
+client = anthropic.Anthropic(api_key=os.environ["ANTHROPIC_API_KEY"])
 
 SAMPLE_INQUIRIES = [
     "자산번호 NB-2023-0412 노트북인데요, 윈도우 11에서 부팅하다가 파란 화면이 계속 떠요.",

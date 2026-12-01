@@ -32,4 +32,8 @@ contest/run0_baseline/
 contest/runs/*/submission.json
 contest/runs/*/submit_check.html
 contest/eval_set.json
+contest/v2_eval_set.json
 contest/local_eval_*.json
+contest/ranks_*.json
+contest/cache/
+contest/runs/run6_check/

@@ -3,10 +3,10 @@ import os
 import anthropic
 from dotenv import load_dotenv
 
-# .env 파일의 CLAUDE_API_KEY 를 읽어옵니다.
+# .env 파일의 ANTHROPIC_API_KEY 를 읽어옵니다.
 load_dotenv()
 
-client = anthropic.Anthropic(api_key=os.environ["CLAUDE_API_KEY"])
+client = anthropic.Anthropic(api_key=os.environ["ANTHROPIC_API_KEY"])
 
 response = client.messages.create(
     model="claude-haiku-5-5",

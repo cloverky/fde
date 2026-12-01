@@ -1,0 +1,15 @@
+{
+ "run": "run3",
+ "chunks": "chunks_v1.jsonl",
+ "n_chunks": 641,
+ "method": "llm",
+ "embed_model": "intfloat/multilingual-e5-small",
+ "rerank_model": null,
+ "top_k": 5,
+ "seconds": 218,
+ "llm_model": "claude-haiku-5-5",
+ "llm_candidates": 30,
+ "llm_effort": "high",
+ "tokens_in": 3173460,
+ "tokens_out": 110740
+}

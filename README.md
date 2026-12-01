@@ -16,6 +16,7 @@ Docling 파싱(CPU, OCR 없음) → 목차·빈 쪽 제거 → 조(제n조) 단�
 |---|---|---|
 | baseline | pymupdf4llm 500자 청킹 + Vector | 0.5321 / 0.440 / 0.680 |
 | run1 | 조 단위 청킹 + Hybrid + 리랭커 | 0.7381 / 0.668 / 0.848 |
+| run4 | 특약명 필터 + Haiku 5.5 LLM 리랭킹(후보 30) + passage 500자 확장 | 0.8807 / 0.860 / 0.904 |
 
 변경 내용과 로컬·리더보드 점수 전체는 [`contest/RUNS.md`](contest/RUNS.md).
 
@@ -40,14 +41,46 @@ Docling 파싱(CPU, OCR 없음) → 목차·빈 쪽 제거 → 조(제n조) 단�
 | `answer.py` | 검색 근거로 답하는 답변기 (구조화 출력, 인용 검사, 보류 규칙) |
 | `evaluate.py`, `eval2/` | Recall@5 · MRR · LLM-as-a-Judge 평가와 원인 분석 |
 | `llm_*.py`, `eval/`, `devteam/` | 분류·추출·채점 프롬프트 실습과 평가 |
-| `itdesk/` | IT 헬프데스크 에이전트 실습 |
+| `itdesk/` | IT 헬프데스크 에이전트 웹 서비스 (1주차 과제, 아래 참고) |
 
-## 실행
+## 1주차 과제: IT 헬프데스크 에이전트 (`itdesk/`)
+
+사내 직원의 IT 문의를 받아 분류 → 정보 추출 → 긴급도 채점 → 답변(필요하면 자산 조회 도구 호출)까지 처리하는 웹 서비스.
+
+```
+웹 화면(static/) → FastAPI 백엔드(main.py, SSE 스트리밍) → agent.py
+  ① 분류 ② 슬롯 추출 ③ 채점 ④ 답변 + Function calling(lookup_asset 자산 조회)
+  · tools + system 프롬프트를 모든 단계에서 고정 → Prefix cache 재사용
+  · 대화 상태(슬롯·최근 턴·확인된 사실)만 골라 user 메시지에 넣는 Context Engineering
+```
+
+- 프롬프트: `itdesk/prompts.py`, 모델: `claude-haiku-5-5`
+- 평가: `eval/` (분류·추출·채점 평가셋과 실험 기록 `eval/results/experiments*.csv`), `devteam/` (개발팀 문의 분류 확장)
+- 데이터: `itdesk/data/users.json`, `assets_db.json`은 실습용 가상 직원·자산 데이터이며 이름은 마스킹했습니다 (예: 김*준).
+
+```powershell
+.\venv\Scripts\python.exe -m uvicorn itdesk.main:app --port 8000
+# 브라우저에서 http://localhost:8000
+```
+
+## 실행 준비
 
 ```powershell
 python -m venv venv
-.\venv\Scripts\python.exe -m pip install anthropic python-dotenv docling pymupdf pymupdf4llm chromadb sentence-transformers rank_bm25 kiwipiepy
-# .env 에 ANTHROPIC_API_KEY=... (질문 생성·답변기에만 필요)
+.\venv\Scripts\python.exe -m pip install anthropic python-dotenv fastapi uvicorn docling pymupdf pymupdf4llm chromadb sentence-transformers rank_bm25 kiwipiepy
+copy .env.example .env   # ANTHROPIC_API_KEY 값을 채운다. 키는 코드에 쓰지 않고 .env(커밋 제외)에서만 읽는다.
+```
+
+**약관 PDF·대회 자료는 저장소에 없습니다.** 과정에서 받은 대회 자료(약관 PDF, `rag_baseline.zip`, `submission_template.json`)를 받아 아래 위치에 둡니다.
+
+| 파일 | 위치 |
+|---|---|
+| 약관 PDF | `policy.pdf` (저장소 최상위) |
+| 대회 질문 템플릿 | `contest/dl/submission_template.json` |
+
+## 대회 파이프라인 실행
+
+```powershell
 .\venv\Scripts\python.exe contest\parse_all.py
 .\venv\Scripts\python.exe contest\build_chunks.py
 .\venv\Scripts\python.exe contest\make_submission.py run2 contest\chunks_v1.jsonl rerank_named

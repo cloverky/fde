@@ -41,12 +41,22 @@ def main():
 
     t0 = time.time()
     r = Retriever(chunks)
-    rows = []
-    for i, q in enumerate(template, 1):
-        hits = getattr(r, method)(q["question"], TOP_K)
-        rows.append({"id": q["id"], "question": q["question"], "contexts": [h["text"][:MAX_PASSAGE] for h in hits], "hits": hits})
-        if i % 50 == 0:
-            print(f"  {i}/{len(template)} ({time.time() - t0:.0f}s)", flush=True)
+    rows, usage = [], [0, 0]
+    if method == "llm":   # run3: LLM 리랭킹 (Haiku 5.5), 질문 5개씩 병렬
+        from concurrent.futures import ThreadPoolExecutor
+        from llm_rerank import LLM_EFFORT, LLM_N, MODEL as LLM_MODEL, llm_rerank
+        with ThreadPoolExecutor(5) as ex:
+            outs = list(ex.map(lambda q: llm_rerank(r, q["question"], TOP_K), template))
+        for q, (hits, u) in zip(template, outs):
+            rows.append({"id": q["id"], "question": q["question"], "contexts": [h["text"][:MAX_PASSAGE] for h in hits], "hits": hits})
+            usage[0] += u.input_tokens
+            usage[1] += u.output_tokens
+    else:
+        for i, q in enumerate(template, 1):
+            hits = getattr(r, method)(q["question"], TOP_K)
+            rows.append({"id": q["id"], "question": q["question"], "contexts": [h["text"][:MAX_PASSAGE] for h in hits], "hits": hits})
+            if i % 50 == 0:
+                print(f"  {i}/{len(template)} ({time.time() - t0:.0f}s)", flush=True)
 
     body = json.dumps({"results": [{k: x[k] for k in ("id", "question", "contexts")} for x in rows]}, ensure_ascii=False, indent=1)
     errs = check(rows, len(template))
@@ -56,7 +66,9 @@ def main():
     (out_dir / "submission.json").write_text(body, encoding="utf-8")
     json.dump({"run": run, "chunks": str(chunks.name), "n_chunks": len(r.chunks), "method": method,
                "embed_model": EMBED_MODEL, "rerank_model": RERANK_MODEL if method == "rerank" else None,
-               "top_k": TOP_K, "seconds": round(time.time() - t0)},
+               "top_k": TOP_K, "seconds": round(time.time() - t0),
+               **({"llm_model": LLM_MODEL, "llm_candidates": LLM_N, "llm_effort": LLM_EFFORT,
+                   "tokens_in": usage[0], "tokens_out": usage[1]} if method == "llm" else {})},
               open(out_dir / "config.json", "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     blocks = "".join(
         f"<details><summary><b>{x['id']}</b> {html.escape(x['question'])}</summary>"

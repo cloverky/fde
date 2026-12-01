@@ -14,7 +14,8 @@ import numpy as np
 
 os.environ.setdefault("HF_HUB_DISABLE_SYMLINKS_WARNING", "1")
 EMBED_MODEL = "intfloat/multilingual-e5-small"
-RERANK_MODEL = "cross-encoder/mmarco-mMiniLMv2-L12-H384-v1"
+RERANK_MODEL = os.environ.get("RERANK_MODEL", "cross-encoder/mmarco-mMiniLMv2-L12-H384-v1")
+RERANK_N = int(os.environ.get("RERANK_N", "20"))   # 리랭커에 넘길 Hybrid 후보 수
 TAGS = {"NNG", "NNP", "VV", "VA", "XR", "SL", "SN"}
 STOP = {"하", "있", "되", "않", "이", "그"}
 _models = {}
@@ -99,9 +100,9 @@ class Retriever:
         idx = [i for i in np.argsort(-s)[:k] if np.isfinite(s[i])]
         return self._out(idx, s[idx])
 
-    def rerank_named(self, q, k=5, n=20):
+    def rerank_named(self, q, k=5, n=None):
         """run2: 특약명이 있으면 그 특약 안에서만 Hybrid 후보를 뽑아 리랭킹, 없으면 rerank와 같다."""
-        return self.rerank(q, k, n, label=self.named_label(q))
+        return self.rerank(q, k, n or RERANK_N, label=self.named_label(q))
 
     def hybrid(self, q, k=5, n=20, rrf_k=60, label=None):
         rank = {}
@@ -112,10 +113,11 @@ class Retriever:
         pos = {c["chunk_id"]: i for i, c in enumerate(self.chunks)}
         return self._out([pos[i] for i in ids], [rank[i] for i in ids])
 
-    def rerank(self, q, k=5, n=20, label=None):
+    def rerank(self, q, k=5, n=None, label=None):
+        n = n or RERANK_N
         if "r" not in _models:
             from sentence_transformers import CrossEncoder
-            _models["r"] = CrossEncoder(RERANK_MODEL, device="cpu")
+            _models["r"] = CrossEncoder(RERANK_MODEL, device="cpu", max_length=512)
         cand = self.hybrid(q, n, label=label)
         pos = {c["chunk_id"]: i for i, c in enumerate(self.chunks)}
         s = _models["r"].predict([(q, self.chunks[pos[c["chunk_id"]]]["embed_text"]) for c in cand])

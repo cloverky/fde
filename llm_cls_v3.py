@@ -8,7 +8,7 @@ from llm_cls import SAMPLE_INQUIRIES  # v1, v2와 동일한 예제 사용
 
 load_dotenv()
 
-client = anthropic.Anthropic(api_key=os.environ["CLAUDE_API_KEY"])
+client = anthropic.Anthropic(api_key=os.environ["ANTHROPIC_API_KEY"])
 
 # v3 변경점 (v2 정성 분석에서 나온 오답 9건이 모두 '정답이 있는데 빈값'이었던 문제를 겨냥)
 # 1. 빈값을 '요청 내용 자체를 알 수 없을 때'로 한정한다. (v2: 근거가 불명확하면 빈값)

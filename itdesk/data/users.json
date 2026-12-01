@@ -1,6 +1,6 @@
 {
   "1": {
-    "name": "김민준",
+    "name": "김*준",
     "team": "개발팀",
     "samples": [
       "노트북 NB-2023-0412에서 부팅하다가 파란 화면이 계속 떠요.",
@@ -14,7 +14,7 @@
         "asset_id": "NB-2023-0412",
         "type": "노트북",
         "model": "Dell Latitude 5440",
-        "owner": "김민준 (개발팀)",
+        "owner": "김*준 (개발팀)",
         "os": "Windows 11 23H2",
         "status": "점검 필요",
         "last_checked": "2026-10-28",
@@ -31,7 +31,7 @@
         "asset_id": "SRV-DEV-33",
         "type": "서버",
         "model": "Dell PowerEdge R650",
-        "owner": "김민준 (개발팀, 담당 서버)",
+        "owner": "김*준 (개발팀, 담당 서버)",
         "os": "Ubuntu 22.04",
         "status": "경고",
         "last_checked": "2026-11-18",
@@ -64,7 +64,7 @@
     }
   },
   "2": {
-    "name": "이서연",
+    "name": "이*연",
     "team": "디자인팀",
     "samples": [
       "맥북 MB-0987 macOS 14 쓰는데 와이파이가 자꾸 끊깁니다.",
@@ -77,7 +77,7 @@
         "asset_id": "MB-0987",
         "type": "노트북",
         "model": "MacBook Pro 14인치",
-        "owner": "이서연 (디자인팀)",
+        "owner": "이*연 (디자인팀)",
         "os": "macOS 14.4",
         "status": "정상",
         "last_checked": "2026-11-02",
@@ -94,7 +94,7 @@
         "asset_id": "PC-7781",
         "type": "데스크톱",
         "model": "Dell OptiPlex 7010",
-        "owner": "이서연 (디자인팀)",
+        "owner": "이*연 (디자인팀)",
         "os": "Windows 10 22H2",
         "status": "정상",
         "last_checked": "2026-09-15",
@@ -111,7 +111,7 @@
         "asset_id": "NB-2022-0188",
         "type": "노트북",
         "model": "Lenovo ThinkPad T14",
-        "owner": "이서연 (디자인팀)",
+        "owner": "이*연 (디자인팀)",
         "os": "Windows 11 23H2",
         "status": "정상",
         "last_checked": "2026-10-05",

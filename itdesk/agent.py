@@ -20,7 +20,7 @@ from .prompts import SYSTEM_PROMPT
 load_dotenv(Path(__file__).parent.parent / ".env")
 
 MODEL = "claude-haiku-5-5"
-client = anthropic.AsyncAnthropic(api_key=os.environ["CLAUDE_API_KEY"])
+client = anthropic.AsyncAnthropic(api_key=os.environ["ANTHROPIC_API_KEY"])
 
 WINDOW_TURNS = 4  # 숏텀메모리: 프롬프트에 넣는 최근 대화 턴 수
 TURN_CLIP = 400  # 최근 대화 한 항목당 최대 글자 수

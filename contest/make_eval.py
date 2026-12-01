@@ -24,7 +24,9 @@ sys.path.insert(0, str(HERE))
 import build_chunks as bc  # noqa: E402  (clean, is_toc_page, load_toc, label_of 재사용)
 
 MODEL = "claude-haiku-5-5"
-SEED, N = 11, 80
+SEED, N = int(os.environ.get("EVAL_SEED", "11")), int(os.environ.get("EVAL_N", "80"))
+FIRST_PAGE = int(os.environ.get("EVAL_FIRST_PAGE", "11"))   # v2: 32 (약관 본문부터, 가이드북·요약서 제외)
+OUT_NAME = os.environ.get("EVAL_OUT", "eval_set.json")
 TYPES = ["일상 표현", "특약 지정", "숫자·기간", "조건·예외", "분류표"]
 sys.stdout.reconfigure(encoding="utf-8")
 if not os.environ.get("ANTHROPIC_API_KEY"):
@@ -62,7 +64,7 @@ def gen(client, page, label, text, qtype):
 def main():
     toc = bc.load_toc()
     pages = []
-    for p in range(11, 294):
+    for p in range(FIRST_PAGE, 294):
         t = bc.clean((bc.MD / f"p{p:03d}.md").read_text(encoding="utf-8"))
         if len(t) > 200 and not bc.is_toc_page(t):
             pages.append((p, bc.label_of(toc, p), t))
@@ -80,11 +82,11 @@ def main():
         if norm(o["evidence"]) not in norm(t) or len(norm(o["evidence"])) < 15:
             bad.append((p, "근거가 원문에 없음"))
             continue
-        items.append({"id": f"l{len(items) + 1:03d}", "question": o["question"].strip(), "type": o["type"],
+        items.append({"id": f"{OUT_NAME[:2]}{len(items) + 1:03d}", "question": o["question"].strip(), "type": o["type"],
                       "evidence": o["evidence"].strip(), "page": p, "label": lab,
                       "gold_label": lab if o["type"] == "특약 지정" else None})
     json.dump({"seed": SEED, "n_pages": N, "dropped": bad, "items": items},
-              open(HERE / "eval_set.json", "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+              open(HERE / OUT_NAME, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     from collections import Counter
     print(f"질문 {len(items)}개 (버림 {len(bad)}: {bad})")
     print("유형:", dict(Counter(i["type"] for i in items)))

@@ -13,7 +13,7 @@ from llm_scoring_v2 import get_answer, score  # 3단계: 점수 평가
 
 load_dotenv()
 
-client = anthropic.Anthropic(api_key=os.environ["CLAUDE_API_KEY"])
+client = anthropic.Anthropic(api_key=os.environ["ANTHROPIC_API_KEY"])
 
 # 로컬 JSON DB (더미 자산 데이터)
 DB_PATH = Path(__file__).parent / "assets_db.json"

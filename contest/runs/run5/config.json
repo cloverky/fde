@@ -1,0 +1,17 @@
+{
+ "run": "run5",
+ "chunks": "chunks_v1.jsonl",
+ "n_chunks": 641,
+ "method": "llm",
+ "embed_model": "intfloat/multilingual-e5-small",
+ "rerank_model": null,
+ "top_k": 5,
+ "seconds": 218,
+ "llm_model": "claude-haiku-5-5",
+ "llm_candidates": 30,
+ "llm_effort": "high",
+ "tokens_in": 3173460,
+ "tokens_out": 110740,
+ "from": "run3",
+ "passage_text": "PDF 원문(pymupdf, 꼬리말 제외) 구간 500자. 원문 대조 실패(청크 내용 95% 미만 보존) 시 Docling 텍스트 500자 확장(run4 방식)"
+}
