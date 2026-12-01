@@ -1,0 +1,96 @@
+{
+  "run_id": "20261121-165509",
+  "note": "홀드아웃 44건: 서비스 분류 2차 수정 (hld-013이 수정 근거 중 하나라 이 항목은 더 이상 미지 데이터가 아님)",
+  "model": "claude-haiku-5-5",
+  "dataset": "cls_heldout.jsonl",
+  "mock": false,
+  "prompt_hash": "afd16e7baae0",
+  "n_total": 44,
+  "n_evaluated": 44,
+  "n_errors": 0,
+  "accuracy": 0.9772727272727273,
+  "macro_f1": 0.9761403508771931,
+  "weighted_f1": 0.9771132376395535,
+  "hard_accuracy": 0.8,
+  "n_hard": 5,
+  "avg_latency_ms": 1428.1,
+  "cache_read_tokens": 450780,
+  "input_tokens": 7982,
+  "output_tokens": 10668,
+  "per_label": {
+    "장애": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "support": 13
+    },
+    "권한": {
+      "precision": 0.9,
+      "recall": 1.0,
+      "f1": 0.9473684210526316,
+      "support": 9
+    },
+    "사용법": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "support": 8
+    },
+    "기타": {
+      "precision": 1.0,
+      "recall": 0.875,
+      "f1": 0.9333333333333333,
+      "support": 8
+    },
+    "빈값": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "support": 6
+    }
+  },
+  "labels": [
+    "장애",
+    "권한",
+    "사용법",
+    "기타",
+    "빈값"
+  ],
+  "confusion_matrix": [
+    [
+      13,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      9,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      8,
+      0,
+      0
+    ],
+    [
+      0,
+      1,
+      0,
+      7,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      6
+    ]
+  ]
+}

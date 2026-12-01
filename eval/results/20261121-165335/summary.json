@@ -1,0 +1,96 @@
+{
+  "run_id": "20261121-165335",
+  "note": "홀드아웃 44건: 서비스 분류 단계(수정 후)",
+  "model": "claude-haiku-5-5",
+  "dataset": "cls_heldout.jsonl",
+  "mock": false,
+  "prompt_hash": "12bdd48dba9b",
+  "n_total": 44,
+  "n_evaluated": 44,
+  "n_errors": 0,
+  "accuracy": 0.9545454545454546,
+  "macro_f1": 0.9570370370370369,
+  "weighted_f1": 0.9542087542087543,
+  "hard_accuracy": 0.6,
+  "n_hard": 5,
+  "avg_latency_ms": 1427.2,
+  "cache_read_tokens": 422268,
+  "input_tokens": 7982,
+  "output_tokens": 10802,
+  "per_label": {
+    "장애": {
+      "precision": 0.9285714285714286,
+      "recall": 1.0,
+      "f1": 0.962962962962963,
+      "support": 13
+    },
+    "권한": {
+      "precision": 0.8888888888888888,
+      "recall": 0.8888888888888888,
+      "f1": 0.8888888888888888,
+      "support": 9
+    },
+    "사용법": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "support": 8
+    },
+    "기타": {
+      "precision": 1.0,
+      "recall": 0.875,
+      "f1": 0.9333333333333333,
+      "support": 8
+    },
+    "빈값": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "support": 6
+    }
+  },
+  "labels": [
+    "장애",
+    "권한",
+    "사용법",
+    "기타",
+    "빈값"
+  ],
+  "confusion_matrix": [
+    [
+      13,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      1,
+      8,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      8,
+      0,
+      0
+    ],
+    [
+      0,
+      1,
+      0,
+      7,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      6
+    ]
+  ]
+}

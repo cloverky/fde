@@ -1,0 +1,74 @@
+{
+  "run_id": "extract-20261121-171902",
+  "note": "정답 키워드 수정 후 재평가 (ext-012: '응답하지 않음'도 인정). 서비스 추출 단계, 격리, 현재 prompts.py",
+  "model": "claude-haiku-5-5",
+  "dataset": "extract_eval.jsonl",
+  "mode": "isolated",
+  "mock": false,
+  "prompt_hash": "afd16e7baae0",
+  "n_total": 40,
+  "n_evaluated": 40,
+  "n_errors": 0,
+  "parse_fail_rate": 0.0,
+  "per_field": {
+    "asset_id": {
+      "accuracy": 0.95,
+      "precision": 1.0,
+      "recall": 0.9047619047619048,
+      "f1": 0.95
+    },
+    "os": {
+      "accuracy": 0.975,
+      "precision": 0.95,
+      "recall": 0.95,
+      "f1": 0.95
+    },
+    "symptom": {
+      "accuracy": 0.9,
+      "precision": 0.9,
+      "recall": 1.0,
+      "f1": 0.9473684210526315
+    }
+  },
+  "outcome_counts": {
+    "asset_id": {
+      "correct": 19,
+      "correct_null": 19,
+      "wrong": 0,
+      "hallucinated": 0,
+      "omitted": 2
+    },
+    "os": {
+      "correct": 19,
+      "correct_null": 20,
+      "wrong": 1,
+      "hallucinated": 0,
+      "omitted": 0
+    },
+    "symptom": {
+      "correct": 36,
+      "correct_null": 0,
+      "wrong": 0,
+      "hallucinated": 4,
+      "omitted": 0
+    }
+  },
+  "micro_f1": 0.9487179487179487,
+  "acc_all_fields": 0.825,
+  "n_all_correct": 33,
+  "hallucination_rate": 0.09302325581395349,
+  "omission_rate": 0.025974025974025976,
+  "perf": {
+    "avg_latency_ms": 1529.6,
+    "p50_latency_ms": 1427.5,
+    "p95_latency_ms": 2208.5,
+    "wall_seconds": 13.0,
+    "input_tokens": 8366,
+    "cache_creation_tokens": 0,
+    "cache_read_tokens": 409800,
+    "output_tokens": 11527,
+    "cost_usd": 0.010698,
+    "cost_per_1k_usd": 0.2675,
+    "cost_per_correct_usd": 0.000324
+  }
+}

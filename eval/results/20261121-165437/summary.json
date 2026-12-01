@@ -1,0 +1,96 @@
+{
+  "run_id": "20261121-165437",
+  "note": "서비스 분류 2차 수정: 접근 거부·계정 잠금/만료=권한 명시, 복수 의도 우선순위는 현재 요청 안에서만 적용, 주제 전환 후속 발화는 현재 요청만 분류 (예시 1-7~1-9 추가)",
+  "model": "claude-haiku-5-5",
+  "dataset": "cls_eval.jsonl",
+  "mock": false,
+  "prompt_hash": "afd16e7baae0",
+  "n_total": 100,
+  "n_evaluated": 100,
+  "n_errors": 0,
+  "accuracy": 1.0,
+  "macro_f1": 1.0,
+  "weighted_f1": 1.0,
+  "hard_accuracy": 1.0,
+  "n_hard": 10,
+  "avg_latency_ms": 1365.4,
+  "cache_read_tokens": 973275,
+  "input_tokens": 17637,
+  "output_tokens": 23000,
+  "per_label": {
+    "장애": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "support": 30
+    },
+    "권한": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "support": 20
+    },
+    "사용법": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "support": 20
+    },
+    "기타": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "support": 15
+    },
+    "빈값": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "support": 15
+    }
+  },
+  "labels": [
+    "장애",
+    "권한",
+    "사용법",
+    "기타",
+    "빈값"
+  ],
+  "confusion_matrix": [
+    [
+      30,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      20,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      20,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      15,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      15
+    ]
+  ]
+}

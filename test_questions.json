@@ -1,0 +1,12 @@
+[
+  {"id": "q01", "question": "스케일링은 1년에 몇 번까지 보험금을 받을 수 있나요?", "in_policy": true},
+  {"id": "q02", "question": "크라운치료는 어떤 치료를 말하나요?", "in_policy": true},
+  {"id": "q03", "question": "사랑니는 영구치에 포함되나요?", "in_policy": true},
+  {"id": "q04", "question": "치열교정 때문에 이를 뽑으면 발치치료로 인정되나요?", "in_policy": true},
+  {"id": "q05", "question": "장해지급률이 몇 % 이상이면 보험료 납입이 면제되나요?", "in_policy": true},
+  {"id": "q06", "question": "보험금 지급 사유에 대해 회사와 의견이 다르면 어떻게 하나요?", "in_policy": true},
+  {"id": "q07", "question": "보험기간이 끝난 뒤에 받은 치아치료도 보험금을 받을 수 있나요?", "in_policy": true},
+  {"id": "q08", "question": "라미네이트나 미용 목적 치료도 보험금이 나오나요?", "in_policy": true},
+  {"id": "q09", "question": "암 진단을 받으면 진단비는 얼마를 받을 수 있나요?", "in_policy": false},
+  {"id": "q10", "question": "제주도 여행에서 가볼 만한 맛집을 추천해 주세요.", "in_policy": false}
+]

@@ -1,0 +1,96 @@
+{
+  "run_id": "20261121-162607",
+  "note": "스모크 테스트(실제 API 5건)",
+  "model": "claude-haiku-5-5",
+  "dataset": "cls_eval.jsonl[limit=5]",
+  "mock": false,
+  "prompt_hash": "922c1dfc8a34",
+  "n_total": 5,
+  "n_evaluated": 5,
+  "n_errors": 0,
+  "accuracy": 1.0,
+  "macro_f1": 0.2,
+  "weighted_f1": 1.0,
+  "hard_accuracy": 0.0,
+  "n_hard": 0,
+  "avg_latency_ms": 1311.8,
+  "cache_read_tokens": 0,
+  "input_tokens": 880,
+  "output_tokens": 1038,
+  "per_label": {
+    "장애": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "support": 5
+    },
+    "권한": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "support": 0
+    },
+    "사용법": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "support": 0
+    },
+    "기타": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "support": 0
+    },
+    "빈값": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "support": 0
+    }
+  },
+  "labels": [
+    "장애",
+    "권한",
+    "사용법",
+    "기타",
+    "빈값"
+  ],
+  "confusion_matrix": [
+    [
+      5,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0
+    ]
+  ]
+}

@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>약관 검색 데모</title>
+<style>
+:root{--bg:#f6f7f9;--fg:#1d2430;--mut:#667085;--card:#fff;--line:#d9dee7;--acc:#2a6df4;--tag:#eef2fb;--warn:#b54708}
+@media (prefers-color-scheme:dark){:root{--bg:#14171c;--fg:#e6e9ef;--mut:#98a2b3;--card:#1c2027;--line:#2e3540;--acc:#6ea0ff;--tag:#252c38;--warn:#f5a45b}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:14px/1.55 "Noto Sans KR","Malgun Gothic",system-ui,sans-serif}
+.layout{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:14px;padding:14px max(16px,env(safe-area-inset-right)) 24px max(16px,env(safe-area-inset-left));align-items:start}
+h1{font-size:18px;margin:0 0 10px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:12px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+input[type=text],select,button{font:inherit;color:inherit;background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:6px 10px}
+input[type=text]{flex:1;min-width:180px}
+button{cursor:pointer}button:hover{border-color:var(--acc)}
+button.go{background:var(--acc);border-color:var(--acc);color:#fff}
+.qs{margin-top:10px;display:flex;flex-wrap:wrap;gap:6px}
+.qs button{font-size:12px;padding:3px 9px;border-radius:99px;text-align:left}
+.qs button.out{border-style:dashed}
+.th{margin-top:10px;display:flex;gap:10px;align-items:center}
+.th input{flex:1;max-width:320px}
+.th output{font-variant-numeric:tabular-nums;min-width:3em}
+.status{margin:10px 0;color:var(--mut);font-size:13px}
+.res{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:10px 12px;margin-bottom:8px;cursor:pointer;transition:opacity .15s}
+.res.dim{opacity:.35}
+.res:hover{border-color:var(--acc)}
+.head{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:6px}
+.tag{background:var(--tag);border-radius:4px;padding:0 7px;font-size:12px;color:var(--mut)}
+.tag b{color:var(--fg);font-weight:600}
+.rank{font-weight:700;color:var(--acc)}
+.score{font-weight:700;font-variant-numeric:tabular-nums}
+.none{padding:18px;text-align:center;color:var(--warn);border:1px dashed var(--line);border-radius:8px}
+pre{margin:0;white-space:pre-wrap;word-break:break-word;font:12.5px/1.6 ui-monospace,Consolas,monospace}
+.side{position:sticky;top:14px}
+.tabs{display:flex;border-bottom:1px solid var(--line);margin:-12px -12px 10px}
+.tab{padding:8px 14px;border-bottom:2px solid var(--acc);font-weight:600}
+.list{max-height:calc(100vh - 110px);overflow:auto;display:flex;flex-direction:column;gap:8px}
+.ck{border:1px solid var(--line);border-radius:6px;padding:6px 8px}
+.ck.hit{border-color:var(--acc);box-shadow:0 0 0 2px var(--acc) inset}
+@media(max-width:900px){.layout{grid-template-columns:1fr}.side{position:static}.list{max-height:60vh}}
+</style></head><body>
+<div class="layout">
+  <main>
+    <h1>약관 검색 데모</h1>
+    <div class="card">
+      <form class="row" id="f">
+        <input type="text" id="q" placeholder="질문을 입력하세요" autocomplete="off">
+        <label>Top-k <select id="k"><option>3</option><option selected>5</option><option>10</option><option>20</option></select></label>
+        <button class="go" type="submit">검색</button>
+      </form>
+      <div class="th"><label for="t">유사도 threshold</label><input type="range" id="t" min="0" max="1" step="0.01" value="0"><output id="tv">0.00</output></div>
+      <div class="qs" id="qs"></div>
+    </div>
+    <div class="status" id="status">질문을 입력하거나 아래 테스트 질문을 눌러 보세요.</div>
+    <div id="out"></div>
+  </main>
+  <aside class="card side">
+    <div class="tabs"><div class="tab" id="tab">DB 청크 전체</div></div>
+    <div class="list" id="list"></div>
+  </aside>
+</div>
+<script>
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+let last = [];
+
+async function api(path) {
+  const r = await fetch(path); const j = await r.json();
+  if (!r.ok) throw new Error(j.error || r.status); return j;
+}
+
+function render() {
+  const th = +$('t').value; $('tv').textContent = th.toFixed(2);
+  document.querySelectorAll('.ck').forEach(e => e.classList.remove('hit'));
+  if (!last.length) { return; }
+  const pass = last.filter(r => r.score >= th).length;
+  if (!pass) {
+    $('out').innerHTML = '<div class="none">결과 없음 — 모든 결과가 유사도 ' + th.toFixed(2) + ' 미만이에요.</div>';
+    $('status').textContent = `${last.length}건 검색됨 · 기준 이상 0건`;
+    return;
+  }
+  $('status').textContent = `${last.length}건 검색됨 · 기준 이상 ${pass}건 (최고 ${last[0].score.toFixed(4)})`;
+  $('out').innerHTML = last.map((r, i) => `<div class="res ${r.score < th ? 'dim' : ''}" data-id="${r.chunk_id}">
+    <div class="head"><span class="rank">#${i + 1}</span><span class="tag">유사도 <span class="score">${r.score.toFixed(4)}</span></span>
+    <span class="tag">쪽 <b>${r.page}</b></span><span class="tag">조항 <b>${r.clause ? esc(r.clause) : '(없음)'}</b></span><span class="tag">${r.chunk_id}</span></div>
+    <pre>${esc(r.text)}</pre></div>`).join('');
+  last.forEach(r => { if (r.score >= th) document.getElementById('c-' + r.chunk_id)?.classList.add('hit'); });
+}
+
+async function run(q) {
+  q = q.trim(); if (!q) return;
+  $('q').value = q; $('status').textContent = '검색 중…';
+  try {
+    last = (await api(`/api/search?q=${encodeURIComponent(q)}&k=${$('k').value}`)).results;
+    render();
+  } catch (e) { last = []; $('out').innerHTML = ''; $('status').textContent = '오류: ' + e.message; }
+}
+
+$('f').onsubmit = e => { e.preventDefault(); run($('q').value); };
+$('t').oninput = render;
+$('k').onchange = () => run($('q').value);
+$('out').onclick = e => {
+  const r = e.target.closest('.res'); if (!r) return;
+  const el = document.getElementById('c-' + r.dataset.id);
+  el?.scrollIntoView({ block: 'center', behavior: 'smooth' });
+};
+
+(async () => {
+  try {
+    const qs = await api('/api/questions');
+    $('qs').innerHTML = qs.map(q => `<button type="button" class="${q.in_policy ? '' : 'out'}" title="${q.in_policy ? '약관 안 질문' : '약관에 없는 질문'}" data-q="${esc(q.question)}">${q.id} ${esc(q.question)}${q.in_policy ? '' : ' (약관 밖)'}</button>`).join('');
+    $('qs').onclick = e => { const b = e.target.closest('button'); if (b) run(b.dataset.q); };
+    const cs = await api('/api/chunks');
+    $('tab').textContent = `DB 청크 전체 (${cs.length})`;
+    $('list').innerHTML = cs.map(c => `<div class="ck" id="c-${c.chunk_id}"><div class="head"><span class="tag">쪽 <b>${c.page}</b></span><span class="tag">조항 <b>${c.clause ? esc(c.clause) : '(없음)'}</b></span><span class="tag">${c.chunk_id}</span></div><pre>${esc(c.text)}</pre></div>`).join('');
+  } catch (e) { $('status').textContent = '서버 연결 오류: ' + e.message; }
+})();
+</script></body></html>

@@ -1,0 +1,2 @@
+﻿run_id,date,note,model,dataset,n_total,n_evaluated,n_errors,accuracy,macro_f1,weighted_f1,hard_accuracy,f1_장애,f1_권한,f1_사용법,f1_기타,f1_빈값,prompt_hash,avg_latency_ms,cache_read_tokens,input_tokens,output_tokens,mock
+20261121-162601,2026-11-21T16:26:01+09:00,permtest,claude-haiku-5-5,cls_eval.jsonl[limit=2],2,2,0,1.0,0.2,1.0,0.0,1.0,0.0,0.0,0.0,0.0,922c1dfc8a34,0.0,0,0,0,true

@@ -1,0 +1,35 @@
+# 비밀값
+.env
+.claude/settings.local.json
+
+# 가상환경·캐시·로그
+venv/
+__pycache__/
+*.pyc
+*.log
+itdesk/logs/
+
+# 벡터 DB·임베딩 캐시 (코드로 다시 만들 수 있음)
+chroma_db/
+*.npy
+
+# 약관 원문과 그 텍스트가 들어간 산출물 (policy.pdf에서 다시 만들 수 있음)
+policy.pdf
+md/
+chunks.jsonl
+chunks_v*.jsonl
+eval2/leaf_chunks.jsonl
+eval2/eval_set.json
+eval2/results.json
+eval_results_*.json
+*_compare.html
+answer_review.html
+eval_report.html
+
+# 대회 자료·제출 파일 (대회 규칙: 평가셋 외부 공유 금지)
+contest/dl/
+contest/run0_baseline/
+contest/runs/*/submission.json
+contest/runs/*/submit_check.html
+contest/eval_set.json
+contest/local_eval_*.json

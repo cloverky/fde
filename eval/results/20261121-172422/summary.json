@@ -1,0 +1,109 @@
+{
+  "run_id": "20261121-172422",
+  "note": "비용·속도 측정용 재실행: 서비스 분류 단계 (현재 prompts.py, max_tokens 2048)",
+  "model": "claude-haiku-5-5",
+  "dataset": "cls_eval.jsonl",
+  "mock": false,
+  "prompt_hash": "afd16e7baae0",
+  "n_total": 100,
+  "n_evaluated": 100,
+  "n_errors": 0,
+  "accuracy": 1.0,
+  "macro_f1": 1.0,
+  "weighted_f1": 1.0,
+  "hard_accuracy": 1.0,
+  "n_hard": 10,
+  "avg_latency_ms": 1360.6,
+  "cache_read_tokens": 1024500,
+  "input_tokens": 17637,
+  "output_tokens": 23186,
+  "perf": {
+    "avg_latency_ms": 1360.6,
+    "p50_latency_ms": 1314.6,
+    "p95_latency_ms": 1721.6,
+    "wall_seconds": 28.0,
+    "input_tokens": 17637,
+    "cache_creation_tokens": 0,
+    "cache_read_tokens": 1024500,
+    "output_tokens": 23186,
+    "cost_usd": 0.023602,
+    "cost_per_1k_usd": 0.236,
+    "cost_per_correct_usd": 0.000236
+  },
+  "per_label": {
+    "장애": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "support": 30
+    },
+    "권한": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "support": 20
+    },
+    "사용법": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "support": 20
+    },
+    "기타": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "support": 15
+    },
+    "빈값": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "support": 15
+    }
+  },
+  "labels": [
+    "장애",
+    "권한",
+    "사용법",
+    "기타",
+    "빈값"
+  ],
+  "confusion_matrix": [
+    [
+      30,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      20,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      20,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      15,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      15
+    ]
+  ]
+}

@@ -1,0 +1,96 @@
+{
+  "run_id": "20261121-165206",
+  "note": "서비스 분류 단계 수정 후 (prompts.py에 v3 변경점 반영: 빈값 한정, 기타 범위 명시, 근거 완화, 복수 의도 우선순위, 새 예시 7개)",
+  "model": "claude-haiku-5-5",
+  "dataset": "cls_eval.jsonl",
+  "mock": false,
+  "prompt_hash": "12bdd48dba9b",
+  "n_total": 100,
+  "n_evaluated": 100,
+  "n_errors": 0,
+  "accuracy": 0.99,
+  "macro_f1": 0.9915931063472048,
+  "weighted_f1": 0.9899537620849097,
+  "hard_accuracy": 1.0,
+  "n_hard": 10,
+  "avg_latency_ms": 1363.5,
+  "cache_read_tokens": 911715,
+  "input_tokens": 17637,
+  "output_tokens": 23129,
+  "per_label": {
+    "장애": {
+      "precision": 0.967741935483871,
+      "recall": 1.0,
+      "f1": 0.9836065573770492,
+      "support": 30
+    },
+    "권한": {
+      "precision": 1.0,
+      "recall": 0.95,
+      "f1": 0.9743589743589743,
+      "support": 20
+    },
+    "사용법": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "support": 20
+    },
+    "기타": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "support": 15
+    },
+    "빈값": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "support": 15
+    }
+  },
+  "labels": [
+    "장애",
+    "권한",
+    "사용법",
+    "기타",
+    "빈값"
+  ],
+  "confusion_matrix": [
+    [
+      30,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      1,
+      19,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      20,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      15,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      15
+    ]
+  ]
+}

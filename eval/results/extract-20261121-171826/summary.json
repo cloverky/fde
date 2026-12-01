@@ -1,0 +1,74 @@
+{
+  "run_id": "extract-20261121-171826",
+  "note": "서비스 추출 단계 기준 평가 (격리: 분류 정답 입력, 현재 prompts.py)",
+  "model": "claude-haiku-5-5",
+  "dataset": "extract_eval.jsonl",
+  "mode": "isolated",
+  "mock": false,
+  "prompt_hash": "afd16e7baae0",
+  "n_total": 40,
+  "n_evaluated": 40,
+  "n_errors": 0,
+  "parse_fail_rate": 0.0,
+  "per_field": {
+    "asset_id": {
+      "accuracy": 0.975,
+      "precision": 1.0,
+      "recall": 0.9523809523809523,
+      "f1": 0.975609756097561
+    },
+    "os": {
+      "accuracy": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    "symptom": {
+      "accuracy": 0.875,
+      "precision": 0.875,
+      "recall": 0.9722222222222222,
+      "f1": 0.9210526315789473
+    }
+  },
+  "outcome_counts": {
+    "asset_id": {
+      "correct": 20,
+      "correct_null": 19,
+      "wrong": 0,
+      "hallucinated": 0,
+      "omitted": 1
+    },
+    "os": {
+      "correct": 20,
+      "correct_null": 20,
+      "wrong": 0,
+      "hallucinated": 0,
+      "omitted": 0
+    },
+    "symptom": {
+      "correct": 35,
+      "correct_null": 0,
+      "wrong": 1,
+      "hallucinated": 4,
+      "omitted": 0
+    }
+  },
+  "micro_f1": 0.9554140127388535,
+  "acc_all_fields": 0.85,
+  "n_all_correct": 34,
+  "hallucination_rate": 0.09302325581395349,
+  "omission_rate": 0.012987012987012988,
+  "perf": {
+    "avg_latency_ms": 1584.8,
+    "p50_latency_ms": 1468.5,
+    "p95_latency_ms": 2251.5,
+    "wall_seconds": 13.1,
+    "input_tokens": 8366,
+    "cache_creation_tokens": 51225,
+    "cache_read_tokens": 358575,
+    "output_tokens": 12074,
+    "cost_usd": 0.016862,
+    "cost_per_1k_usd": 0.4216,
+    "cost_per_correct_usd": 0.000496
+  }
+}

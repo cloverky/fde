@@ -1,0 +1,96 @@
+{
+  "run_id": "20261121-165238",
+  "note": "홀드아웃 44건: v2 (튜닝에 쓰지 않은 새 데이터)",
+  "model": "claude-haiku-5-5",
+  "dataset": "cls_heldout.jsonl[target=v2]",
+  "mock": false,
+  "prompt_hash": "2aabf6999def",
+  "n_total": 44,
+  "n_evaluated": 44,
+  "n_errors": 0,
+  "accuracy": 0.8409090909090909,
+  "macro_f1": 0.8156419926822404,
+  "weighted_f1": 0.8432658700713865,
+  "hard_accuracy": 1.0,
+  "n_hard": 5,
+  "avg_latency_ms": 2596.4,
+  "cache_read_tokens": "",
+  "input_tokens": "",
+  "output_tokens": "",
+  "per_label": {
+    "장애": {
+      "precision": 1.0,
+      "recall": 0.9230769230769231,
+      "f1": 0.9600000000000001,
+      "support": 13
+    },
+    "권한": {
+      "precision": 1.0,
+      "recall": 0.8888888888888888,
+      "f1": 0.9411764705882353,
+      "support": 9
+    },
+    "사용법": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "support": 8
+    },
+    "기타": {
+      "precision": 1.0,
+      "recall": 0.375,
+      "f1": 0.5454545454545454,
+      "support": 8
+    },
+    "빈값": {
+      "precision": 0.46153846153846156,
+      "recall": 1.0,
+      "f1": 0.631578947368421,
+      "support": 6
+    }
+  },
+  "labels": [
+    "장애",
+    "권한",
+    "사용법",
+    "기타",
+    "빈값"
+  ],
+  "confusion_matrix": [
+    [
+      12,
+      0,
+      0,
+      0,
+      1
+    ],
+    [
+      0,
+      8,
+      0,
+      0,
+      1
+    ],
+    [
+      0,
+      0,
+      8,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      3,
+      5
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      6
+    ]
+  ]
+}

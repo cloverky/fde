@@ -1,0 +1,96 @@
+{
+  "run_id": "20261121-163124",
+  "note": "베이스라인: llm_cls.py (system prompt 한 줄 설명, 형식·few-shot·CoT 없음, 컨텍스트 미전달)",
+  "model": "claude-haiku-5-5",
+  "dataset": "cls_eval.jsonl[target=v1]",
+  "mock": false,
+  "prompt_hash": "d449e4f809ac",
+  "n_total": 100,
+  "n_evaluated": 100,
+  "n_errors": 0,
+  "accuracy": 0.82,
+  "macro_f1": 0.724920634920635,
+  "weighted_f1": 0.7621428571428572,
+  "hard_accuracy": 0.9,
+  "n_hard": 10,
+  "avg_latency_ms": 1209.4,
+  "cache_read_tokens": "",
+  "input_tokens": "",
+  "output_tokens": "",
+  "per_label": {
+    "장애": {
+      "precision": 0.6904761904761905,
+      "recall": 0.9666666666666667,
+      "f1": 0.8055555555555556,
+      "support": 30
+    },
+    "권한": {
+      "precision": 0.9090909090909091,
+      "recall": 1.0,
+      "f1": 0.9523809523809523,
+      "support": 20
+    },
+    "사용법": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "support": 20
+    },
+    "기타": {
+      "precision": 0.8666666666666667,
+      "recall": 0.8666666666666667,
+      "f1": 0.8666666666666667,
+      "support": 15
+    },
+    "빈값": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "support": 15
+    }
+  },
+  "labels": [
+    "장애",
+    "권한",
+    "사용법",
+    "기타",
+    "빈값"
+  ],
+  "confusion_matrix": [
+    [
+      29,
+      1,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      20,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      20,
+      0,
+      0
+    ],
+    [
+      1,
+      0,
+      0,
+      13,
+      1
+    ],
+    [
+      12,
+      1,
+      0,
+      2,
+      0
+    ]
+  ]
+}

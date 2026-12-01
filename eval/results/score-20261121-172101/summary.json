@@ -1,0 +1,84 @@
+{
+  "run_id": "score-20261121-172101",
+  "note": "max_tokens 수정 후 재평가 1/2 (점수 단계 1536 -> 4096). 서비스 점수 단계, 격리",
+  "model": "claude-haiku-5-5",
+  "dataset": "score_eval.jsonl",
+  "mode": "isolated",
+  "mock": false,
+  "prompt_hash": "afd16e7baae0",
+  "n_total": 31,
+  "n_evaluated": 31,
+  "n_errors": 0,
+  "parse_fail_rate": 0.0,
+  "accuracy": 0.9354838709677419,
+  "macro_f1": 0.9349206349206348,
+  "per_label": {
+    "0": {
+      "precision": 1.0,
+      "recall": 0.9090909090909091,
+      "f1": 0.9523809523809523,
+      "support": 11
+    },
+    "1": {
+      "precision": 0.9,
+      "recall": 0.9,
+      "f1": 0.9,
+      "support": 10
+    },
+    "2": {
+      "precision": 0.9090909090909091,
+      "recall": 1.0,
+      "f1": 0.9523809523809523,
+      "support": 10
+    }
+  },
+  "confusion_matrix": [
+    [
+      10,
+      1,
+      0,
+      0
+    ],
+    [
+      0,
+      9,
+      1,
+      0
+    ],
+    [
+      0,
+      0,
+      10,
+      0
+    ]
+  ],
+  "mae": 0.06451612903225806,
+  "bias": 0.06451612903225806,
+  "qwk": 0.9524539877300613,
+  "total_mae": 0.3548387096774194,
+  "metric_agreement": 0.9493087557603687,
+  "metric_agree": {
+    "M1": 0.9032258064516129,
+    "M2": 1.0,
+    "M3": 0.967741935483871,
+    "M4": 0.8709677419354839,
+    "M5": 1.0,
+    "M6": 0.9354838709677419,
+    "M7": 0.967741935483871
+  },
+  "sum_consistency": 1.0,
+  "rule_consistency": 1.0,
+  "perf": {
+    "avg_latency_ms": 4311.2,
+    "p50_latency_ms": 4360.7,
+    "p95_latency_ms": 6979.3,
+    "wall_seconds": 29.8,
+    "input_tokens": 9858,
+    "cache_creation_tokens": 0,
+    "cache_read_tokens": 317595,
+    "output_tokens": 30154,
+    "cost_usd": 0.019239,
+    "cost_per_1k_usd": 0.6206,
+    "cost_per_correct_usd": 0.000663
+  }
+}

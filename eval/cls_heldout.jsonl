@@ -1,0 +1,44 @@
+{"id": "hld-001", "question": "회의실 TV에 노트북 화면이 안 떠요. HDMI 연결했는데 신호 없음이라고 나와요.", "context": null, "label": "장애", "difficulty": "easy", "tags": ["error-message"], "competing": [], "note": ""}
+{"id": "hld-002", "question": "사내 메신저가 로그인은 되는데 메시지가 전송되지 않습니다.", "context": null, "label": "장애", "difficulty": "easy", "tags": ["formal"], "competing": [], "note": ""}
+{"id": "hld-003", "question": "엑셀 파일이 열리다가 '응답 없음'이 뜨면서 멈춰요.", "context": null, "label": "장애", "difficulty": "easy", "tags": ["error-message"], "competing": [], "note": ""}
+{"id": "hld-004", "question": "Teams에서 화면이 계속 끊기고 소리가 울려요.", "context": null, "label": "장애", "difficulty": "easy", "tags": [], "competing": [], "note": ""}
+{"id": "hld-005", "question": "서버실 에어컨 알람이 계속 울려요. 온도가 올라가는 것 같습니다.", "context": null, "label": "장애", "difficulty": "medium", "tags": ["infra"], "competing": [], "note": ""}
+{"id": "hld-006", "question": "The VPN keeps disconnecting every few minutes.", "context": null, "label": "장애", "difficulty": "medium", "tags": ["english"], "competing": [], "note": ""}
+{"id": "hld-007", "question": "노트북 충전기를 꽂아도 충전이 안 돼요.", "context": null, "label": "장애", "difficulty": "easy", "tags": ["short"], "competing": [], "note": ""}
+{"id": "hld-008", "question": "크롬에서 사내 시스템에 접속하면 인증서 오류 경고가 떠요.", "context": null, "label": "장애", "difficulty": "medium", "tags": ["error-message"], "competing": [], "note": ""}
+{"id": "hld-009", "question": "오늘 오전부터 그룹웨어 결재 문서가 저장이 안 되고 오류가 나요. 어떻게 해야 하나요?", "context": null, "label": "장애", "difficulty": "hard", "tags": ["how-to-phrase"], "competing": ["사용법"], "note": "현상(저장 안 됨, 오류)이 먼저고 '어떻게 해야 하나요'는 해결 요청이다. 오작동 현상이 명시되면 장애."}
+{"id": "hld-010", "question": "프린터 토너는 새로 갈았는데 인쇄물에 줄이 가요.", "context": null, "label": "장애", "difficulty": "easy", "tags": [], "competing": [], "note": ""}
+{"id": "hld-011", "question": "NAS 응답이 너무 느려서 파일 하나 여는 데 몇 분씩 걸려요.", "context": null, "label": "장애", "difficulty": "medium", "tags": ["performance"], "competing": [], "note": ""}
+{"id": "hld-012", "question": "화상회의에서 내 화면이 상대방에게 거꾸로 보인대요.", "context": null, "label": "장애", "difficulty": "easy", "tags": [], "competing": [], "note": ""}
+{"id": "hld-013", "question": "NAS 공유 폴더에 접속하면 '액세스가 거부되었습니다'라고 나와요.", "context": null, "label": "권한", "difficulty": "hard", "tags": ["error-message"], "competing": ["장애"], "note": "접속이 안 되는 현상이지만 '액세스 거부'는 권한 부족이 직접 원인이다. 접근 거부는 권한."}
+{"id": "hld-014", "question": "법인카드 정산 시스템 조회 권한을 신청합니다.", "context": null, "label": "권한", "difficulty": "easy", "tags": ["formal"], "competing": [], "note": ""}
+{"id": "hld-015", "question": "새로 입사한 팀원 이메일 계정을 만들어 주세요.", "context": null, "label": "권한", "difficulty": "easy", "tags": ["account"], "competing": [], "note": ""}
+{"id": "hld-016", "question": "회사 계정 비밀번호 재설정을 요청드립니다. 임시 비밀번호가 필요해요.", "context": null, "label": "권한", "difficulty": "medium", "tags": ["account"], "competing": [], "note": ""}
+{"id": "hld-017", "question": "디자인 폴더를 읽기 전용에서 수정 가능으로 권한을 올려 주세요.", "context": null, "label": "권한", "difficulty": "easy", "tags": [], "competing": [], "note": ""}
+{"id": "hld-018", "question": "퇴직한 동료의 메일함을 인수받을 수 있게 접근 권한을 부탁드립니다.", "context": null, "label": "권한", "difficulty": "medium", "tags": [], "competing": [], "note": ""}
+{"id": "hld-019", "question": "VPN 계정이 만료됐다고 나오는데 연장해 주세요.", "context": null, "label": "권한", "difficulty": "hard", "tags": ["account", "error-message"], "competing": ["장애"], "note": "접속이 안 되는 현상이지만 원인이 계정 만료이고 해결은 계정 연장이다. 계정 처리는 권한."}
+{"id": "hld-020", "question": "출장 중에 쓸 임시 게스트 와이파이 계정을 발급해 주세요.", "context": null, "label": "권한", "difficulty": "easy", "tags": ["account"], "competing": [], "note": ""}
+{"id": "hld-021", "question": "모니터 두 대를 확장 모드로 쓰려면 어떻게 설정하나요?", "context": null, "label": "사용법", "difficulty": "easy", "tags": [], "competing": [], "note": ""}
+{"id": "hld-022", "question": "엑셀에서 중복된 값을 한 번에 지우는 방법 좀 알려주세요.", "context": null, "label": "사용법", "difficulty": "easy", "tags": ["casual"], "competing": [], "note": ""}
+{"id": "hld-023", "question": "Slack에서 예약 메시지를 보내려면 어떻게 하나요?", "context": null, "label": "사용법", "difficulty": "easy", "tags": [], "competing": [], "note": ""}
+{"id": "hld-024", "question": "메일 수신 규칙을 만들어서 특정 발신자 메일을 폴더로 보내고 싶어요.", "context": null, "label": "사용법", "difficulty": "medium", "tags": [], "competing": [], "note": ""}
+{"id": "hld-025", "question": "윈도우 업데이트를 잠시 미루는 방법이 있나요?", "context": null, "label": "사용법", "difficulty": "easy", "tags": [], "competing": [], "note": ""}
+{"id": "hld-026", "question": "Notion에서 페이지를 PDF로 내보내려면요?", "context": null, "label": "사용법", "difficulty": "easy", "tags": ["short"], "competing": [], "note": ""}
+{"id": "hld-027", "question": "Teams로 외부 사람과 회의를 만들려면 어떻게 해야 하나요?", "context": null, "label": "사용법", "difficulty": "easy", "tags": [], "competing": [], "note": ""}
+{"id": "hld-028", "question": "맥북에서 스크린샷이 저장되는 위치를 바꾸고 싶어요.", "context": null, "label": "사용법", "difficulty": "easy", "tags": [], "competing": [], "note": ""}
+{"id": "hld-029", "question": "수고 많으십니다.", "context": null, "label": "기타", "difficulty": "easy", "tags": ["greeting", "short"], "competing": [], "note": ""}
+{"id": "hld-030", "question": "내일 재택근무 신청은 몇 시까지 해야 하나요?", "context": null, "label": "기타", "difficulty": "medium", "tags": ["policy"], "competing": [], "note": ""}
+{"id": "hld-031", "question": "회사 로고 파일은 어디서 받을 수 있어요?", "context": null, "label": "기타", "difficulty": "medium", "tags": ["info-lookup"], "competing": [], "note": ""}
+{"id": "hld-032", "question": "IT 자산 반납은 퇴사 며칠 전까지 해야 하나요?", "context": null, "label": "기타", "difficulty": "medium", "tags": ["policy"], "competing": [], "note": ""}
+{"id": "hld-033", "question": "오늘 날씨 어때요?", "context": null, "label": "기타", "difficulty": "easy", "tags": ["non-it", "short"], "competing": [], "note": ""}
+{"id": "hld-034", "question": "잘 알겠습니다. 다음에 또 문의드릴게요.", "context": null, "label": "기타", "difficulty": "easy", "tags": ["greeting"], "competing": [], "note": ""}
+{"id": "hld-035", "question": "아 맞다 그거요", "context": null, "label": "빈값", "difficulty": "easy", "tags": ["vague"], "competing": [], "note": ""}
+{"id": "hld-036", "question": "문제가 있어요", "context": null, "label": "빈값", "difficulty": "hard", "tags": ["vague"], "competing": ["장애"], "note": "문제가 있다는 말뿐이고 대상이 없다. 어떤 문제인지 알 수 없으므로 빈값."}
+{"id": "hld-037", "question": "ㅇㅇ", "context": null, "label": "빈값", "difficulty": "easy", "tags": ["noise", "short"], "competing": [], "note": ""}
+{"id": "hld-038", "question": "혹시 지금 되나요?", "context": null, "label": "빈값", "difficulty": "medium", "tags": ["vague"], "competing": [], "note": ""}
+{"id": "hld-039", "question": "저번이랑 똑같아요", "context": null, "label": "빈값", "difficulty": "medium", "tags": ["vague"], "competing": [], "note": ""}
+{"id": "hld-040", "question": "어떻게 하죠", "context": null, "label": "빈값", "difficulty": "medium", "tags": ["vague", "short"], "competing": [], "note": ""}
+{"id": "hld-041", "question": "네, 전원은 켜져 있어요.", "context": {"slots": {"category": "장애", "symptom": "프린터 인쇄 안 됨"}, "recent": [{"user": "프린터가 인쇄가 안 돼요.", "assistant": "프린터 전원이 켜져 있는지 확인해 주시겠어요?"}]}, "label": "장애", "difficulty": "medium", "tags": ["follow-up"], "competing": ["빈값"], "note": "직전 챗봇 질문(전원 확인)에 대한 답. 확정 상태의 장애를 이어받는다."}
+{"id": "hld-042", "question": "개발팀 박서준입니다.", "context": {"slots": {"category": "권한", "symptom": "Jira 프로젝트 권한 요청"}, "recent": [{"user": "Jira 프로젝트 접근 권한이 필요해요.", "assistant": "소속과 성함을 알려 주세요."}]}, "label": "권한", "difficulty": "medium", "tags": ["follow-up"], "competing": ["빈값"], "note": "소속과 성함을 알려주는 후속 발화. 확정 상태의 권한을 이어받는다."}
+{"id": "hld-043", "question": "아 이해했어요, 감사합니다", "context": {"slots": {"category": "사용법", "symptom": "엑셀 피벗 테이블 만들기"}, "recent": [{"user": "엑셀에서 피벗 테이블 만드는 방법이 궁금해요.", "assistant": "삽입 메뉴에서 피벗 테이블을 선택하시면 됩니다."}]}, "label": "기타", "difficulty": "medium", "tags": ["follow-up", "greeting"], "competing": ["사용법", "빈값"], "note": "대화 마무리 발화. 직전 분류(사용법)를 이어받지 않고 기타."}
+{"id": "hld-044", "question": "그리고 새 노트북으로 교체받을 수 있을까요?", "context": {"slots": {"category": "장애", "symptom": "VPN 접속 끊김"}, "recent": [{"user": "VPN이 자꾸 끊겨요.", "assistant": "재부팅 후에도 같은지 알려 주세요."}]}, "label": "기타", "difficulty": "hard", "tags": ["follow-up", "topic-shift"], "competing": ["장애", "권한"], "note": "주제가 장비 교체 신청으로 바뀌었다. 신청 절차 문의는 기타(정책)로 분류하고 직전 장애를 이어받지 않는다."}

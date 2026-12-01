@@ -1,0 +1,122 @@
+{
+  "1": {
+    "name": "김민준",
+    "team": "개발팀",
+    "samples": [
+      "노트북 NB-2023-0412에서 부팅하다가 파란 화면이 계속 떠요.",
+      "개발 서버 SRV-DEV-33에서 디스크 용량 부족 경고가 계속 나옵니다.",
+      "3층 복합기 PR-3F-02에서 종이가 자꾸 걸려요.",
+      "노트북이 갑자기 안 켜져요. 도와주세요.",
+      "맥북 MB-0987 와이파이가 자꾸 끊겨요."
+    ],
+    "assets": {
+      "NB-2023-0412": {
+        "asset_id": "NB-2023-0412",
+        "type": "노트북",
+        "model": "Dell Latitude 5440",
+        "owner": "김민준 (개발팀)",
+        "os": "Windows 11 23H2",
+        "status": "점검 필요",
+        "last_checked": "2026-10-28",
+        "known_issues": [
+          {
+            "issue_id": "KI-1021",
+            "title": "11월 윈도우 업데이트 이후 부팅 중 파란 화면(BSOD) 발생",
+            "status": "조치 중",
+            "workaround": "안전 모드 진입 후 최근 설치된 그래픽 드라이버를 롤백"
+          }
+        ]
+      },
+      "SRV-DEV-33": {
+        "asset_id": "SRV-DEV-33",
+        "type": "서버",
+        "model": "Dell PowerEdge R650",
+        "owner": "김민준 (개발팀, 담당 서버)",
+        "os": "Ubuntu 22.04",
+        "status": "경고",
+        "last_checked": "2026-11-18",
+        "known_issues": [
+          {
+            "issue_id": "KI-3302",
+            "title": "/var/log 디스크 사용률 90% 초과, 로그 로테이션 설정 누락",
+            "status": "조치 예정",
+            "workaround": "오래된 로그 수동 정리 후 logrotate 설정 적용 예정"
+          }
+        ]
+      },
+      "PR-3F-02": {
+        "asset_id": "PR-3F-02",
+        "type": "복합기",
+        "model": "Ricoh IM C3000",
+        "owner": "개발팀 (3층 공용)",
+        "os": "해당 없음",
+        "status": "수리 중",
+        "last_checked": "2026-11-19",
+        "known_issues": [
+          {
+            "issue_id": "KI-0302",
+            "title": "급지 롤러 마모로 용지 걸림 빈발",
+            "status": "부품 교체 예정",
+            "workaround": "교체 전까지 2층 복합기(PR-2F-01) 이용"
+          }
+        ]
+      }
+    }
+  },
+  "2": {
+    "name": "이서연",
+    "team": "디자인팀",
+    "samples": [
+      "맥북 MB-0987 macOS 14 쓰는데 와이파이가 자꾸 끊깁니다.",
+      "PC-7781, Windows 10입니다. 엑셀 실행하면 바로 종료돼요.",
+      "NB-2022-0188 노트북 배터리가 너무 빨리 닳아요. 윈도우 11 쓰고 있어요.",
+      "화면이 이상하게 깜빡여요. 도와주세요."
+    ],
+    "assets": {
+      "MB-0987": {
+        "asset_id": "MB-0987",
+        "type": "노트북",
+        "model": "MacBook Pro 14인치",
+        "owner": "이서연 (디자인팀)",
+        "os": "macOS 14.4",
+        "status": "정상",
+        "last_checked": "2026-11-02",
+        "known_issues": [
+          {
+            "issue_id": "KI-0987",
+            "title": "macOS 14.4에서 와이파이 연결이 간헐적으로 끊김",
+            "status": "해결책 있음",
+            "workaround": "macOS 14.4.1 이상으로 업데이트"
+          }
+        ]
+      },
+      "PC-7781": {
+        "asset_id": "PC-7781",
+        "type": "데스크톱",
+        "model": "Dell OptiPlex 7010",
+        "owner": "이서연 (디자인팀)",
+        "os": "Windows 10 22H2",
+        "status": "정상",
+        "last_checked": "2026-09-15",
+        "known_issues": [
+          {
+            "issue_id": "KI-0774",
+            "title": "Office 특정 빌드에서 엑셀 실행 직후 종료",
+            "status": "해결책 있음",
+            "workaround": "제어판에서 Office 빠른 복구 실행 후 재부팅"
+          }
+        ]
+      },
+      "NB-2022-0188": {
+        "asset_id": "NB-2022-0188",
+        "type": "노트북",
+        "model": "Lenovo ThinkPad T14",
+        "owner": "이서연 (디자인팀)",
+        "os": "Windows 11 23H2",
+        "status": "정상",
+        "last_checked": "2026-10-05",
+        "known_issues": []
+      }
+    }
+  }
+}

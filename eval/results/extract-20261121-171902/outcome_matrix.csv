@@ -1,0 +1,4 @@
+﻿필드,correct,correct_null,wrong,hallucinated,omitted
+asset_id,19,19,0,0,2
+os,19,20,1,0,0
+symptom,36,0,0,4,0

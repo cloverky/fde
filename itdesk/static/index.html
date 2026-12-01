@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>IT 헬프데스크</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <!-- 첫 페이지: 로그인. ID만 입력하면 해당 사용자의 상태와 DB만 쓸 수 있다. -->
+  <section id="login-view" class="login">
+    <form id="login-form" class="login-card" autocomplete="off">
+      <h1>IT 헬프데스크</h1>
+      <p class="muted">사용자 ID를 입력하고 로그인하세요.</p>
+      <label for="uid">사용자 ID</label>
+      <input id="uid" inputmode="numeric" placeholder="예: 1" autofocus>
+      <button class="btn" type="submit">로그인</button>
+      <p id="login-err" class="err" role="alert"></p>
+      <p class="hint">데모 계정: <code>1</code> 김민준(개발팀), <code>2</code> 이서연(디자인팀)</p>
+    </form>
+  </section>
+
+  <div id="chat-view" class="app" hidden>
+    <header class="top">
+      <div class="brand">IT 헬프데스크</div>
+      <div class="who"><span id="who"></span><button class="btn ghost sm" id="logout" type="button">로그아웃</button></div>
+    </header>
+
+    <main class="layout">
+      <section class="chat" aria-label="대화">
+        <div id="msgs" class="msgs" aria-live="polite"></div>
+        <div id="samples" class="samples"></div>
+        <form id="composer" class="composer">
+          <textarea id="input" rows="2" placeholder="문의 내용을 입력하세요" aria-label="문의 입력"></textarea>
+          <button class="btn" id="send" type="submit">보내기</button>
+        </form>
+      </section>
+
+      <aside class="side" aria-label="상태 패널">
+        <div class="panel">
+          <h2>확정 상태</h2>
+          <dl id="slots" class="slots"></dl>
+          <p class="muted sm">대화에서 확정된 값이다. 다음 턴 프롬프트에 그대로 들어간다.</p>
+        </div>
+        <div class="panel">
+          <h2>프롬프트 캐시</h2>
+          <div id="cache"></div>
+        </div>
+        <div class="panel">
+          <h2>내 자산</h2>
+          <ul id="assets" class="assets"></ul>
+          <p class="muted sm">로그인한 사용자의 DB만 조회된다.</p>
+        </div>
+        <button class="btn ghost" id="reset" type="button">새 대화 시작</button>
+      </aside>
+    </main>
+  </div>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>

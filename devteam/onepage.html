@@ -1,0 +1,94 @@
+<title>개발팀 분류 진행 보고</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&family=JetBrains+Mono:wght@500&display=swap">
+<style>
+/* 레이아웃: 위에 제목과 지표 줄, 가운데 3단(오늘 한 일 / 어디까지 / 앞으로), 아래에 한 줄 요약 */
+:root{
+  --bg:#f6f7f9; --card:#ffffff; --fg:#1d232b; --muted:#5d6877; --line:#dde2e8;
+  --accent:#1f5eff; --done:#1a7f4b; --doing:#b26a00; --todo:#5d6877;
+  --bad:#c4342d; --bad-bg:#fdecea; --ok-bg:#e3f4ea;
+  --font:'Noto Sans KR','Malgun Gothic',system-ui,sans-serif; --mono:'JetBrains Mono',Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#12161c; --card:#1a2028; --fg:#e8ecf1; --muted:#98a3b2; --line:#2b3440;
+  --accent:#6b94ff; --done:#4cc38a; --doing:#e8a33d; --todo:#98a3b2;
+  --bad:#ff7b72; --bad-bg:#3a1f1f; --ok-bg:#183326; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#12161c; --card:#1a2028; --fg:#e8ecf1; --muted:#98a3b2; --line:#2b3440;
+  --accent:#6b94ff; --done:#4cc38a; --doing:#e8a33d; --todo:#98a3b2;
+  --bad:#ff7b72; --bad-bg:#3a1f1f; --ok-bg:#183326; color-scheme:dark}
+body{background:var(--bg);color:var(--fg);font-family:var(--font);font-size:15px;line-height:1.6;
+  padding-block:28px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1080px;margin:0 auto}
+h1{font-size:26px;line-height:1.3;margin:0 0 4px;text-wrap:balance}
+.sub{color:var(--muted);margin:0 0 20px}
+h2{font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:0 0 12px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin-bottom:20px}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:10px 14px}
+.kpi b{display:block;font-family:var(--mono);font-size:24px}
+.kpi span{color:var(--muted);font-size:12px}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:14px}
+.col{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:16px 18px;min-width:0}
+ul{margin:0;padding-left:18px} li{margin-bottom:8px} li:last-child{margin-bottom:0}
+.sm{font-size:13px;color:var(--muted)}
+.steps{list-style:none;padding:0;margin:0}
+.steps li{display:flex;gap:10px;align-items:flex-start;margin-bottom:9px}
+.chip{flex:none;font-size:11px;font-weight:700;border-radius:4px;padding:1px 7px;margin-top:3px;border:1px solid currentColor}
+.done{color:var(--done)} .doing{color:var(--doing)} .todo{color:var(--todo)}
+.wrong{background:var(--bad-bg);border-radius:6px;padding:8px 10px;margin-top:8px;font-size:13px}
+.wrong b{color:var(--bad)}
+.found{margin-top:12px;border-left:3px solid var(--doing);padding:2px 0 2px 12px;font-size:14px}
+.final{margin-top:14px;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:14px 18px;font-weight:500;text-wrap:balance}
+.rules{font-size:13px;color:var(--muted);margin-top:10px}
+</style>
+
+<div class="wrap">
+  <h1>개발팀 업무: 버그 제보 분류 진행 보고</h1>
+  <p class="sub">2026-11-24 · 분류 / 추출 / 점수 중 분류를 먼저 평가함 · 모델 Haiku 5.5</p>
+
+  <div class="kpis">
+    <div class="kpi"><b>95%</b><span>baseline 정확도 (38/40)</span></div>
+    <div class="kpi"><b>0.951</b><span>macro F1</span></div>
+    <div class="kpi"><b>90%</b><span>hard 정확도 (9/10)</span></div>
+    <div class="kpi"><b>564ms</b><span>평균 지연</span></div>
+    <div class="kpi"><b>$0.0005</b><span>40건 비용</span></div>
+  </div>
+
+  <div class="cols">
+    <section class="col">
+      <h2>오늘 한 일</h2>
+      <ul>
+        <li><b>과제 선택</b>: 4개 중 개발팀 업무를 골랐다. 제보를 분류하고, 정보를 추출하고, 점수를 매기고, 기존 이슈를 조회하는 서비스다.</li>
+        <li><b>규칙 먼저</b>: 라벨은 버그, 문의, 개선 요청, 판단 불가. "고장 신호"(변화, 오류 문구, 동작 실패, 재현 조건)로 가르는 규칙 7개를 직접 정했다.</li>
+        <li><b>정답표 40개</b>: 라벨당 10개, 난이도 섞음. 규칙 번호와 이유를 적고 확정한 뒤 고치지 않는다.</li>
+        <li><b>평가 도구</b>: 정확도, F1, 혼동행렬, 비용, 지연을 계산해 CSV에 쌓고 크롬 리포트로 본다.</li>
+        <li><b>Baseline 실행</b>: 규칙, 예시, 추론 과정 없이 "라벨 한 단어로 답해"만 줬다.</li>
+      </ul>
+      <p class="rules">경계 사례 예: "창을 여러 개 띄우면 느려져요"는 버그, "그런 기능이 없는 것 같아요"가 붙으면 개선 요청, 증상 없는 "뭔가 이상해요"는 판단 불가.</p>
+    </section>
+
+    <section class="col">
+      <h2>어디까지 했나</h2>
+      <p style="margin:0 0 8px">분류의 <b>평가셋과 baseline</b>까지 끝냈다.</p>
+      <p class="sm" style="margin:0">틀린 2개는 둘 다 규칙이 없어서 틀렸다.</p>
+      <div class="wrong"><b>005</b> "버튼이 안 눌려요. 이게 의도된 건가요?"<br>버그 → 문의 (규칙 ②: 현상이 본론이면 버그)</div>
+      <div class="wrong"><b>009</b> "업로드가 안 돼요. 그런 기능이 없는 것 같아요."<br>개선 요청 → 문의 (규칙 ⑥ 예외)</div>
+      <div class="found"><b>발견한 문제</b><br>95%는 평가셋이 쉬워서 나온 점수다. 40개에서 한 문제는 2.5%p라서 개선 효과가 노이즈와 구분되지 않는다. 슬라이드 기준(100~300개, 어렵게)에 맞춰 확장이 필요하다.</div>
+    </section>
+
+    <section class="col">
+      <h2>앞으로 계획</h2>
+      <ol class="steps">
+        <li><span class="chip done">완료</span><span>규칙, 정답표 40개, baseline 평가</span></li>
+        <li><span class="chip doing">다음</span><span>평가셋 100~150개로 확장(hard 위주) 후 baseline 재측정</span></li>
+        <li><span class="chip todo">예정</span><span>한 번에 하나씩 개선: 규칙 추가 → few-shot → CoT/루브릭 → JSON Schema 출력. 정확도, 비용, 지연을 같이 기록</span></li>
+        <li><span class="chip todo">예정</span><span>같은 프롬프트를 반복 실행해 결과 흔들림 확인</span></li>
+        <li><span class="chip todo">예정</span><span>추출(환경, 앱 버전, 재현 절차)과 점수(정보 완성도, 우선순위) 평가셋과 평가</span></li>
+        <li><span class="chip todo">예정</span><span>더미 이슈 DB 조회(Function calling)와 서비스 통합</span></li>
+        <li><span class="chip todo">예정</span><span>개선 이력을 Excel 또는 아티팩트로 정리</span></li>
+      </ol>
+    </section>
+  </div>
+
+  <p class="final">규칙을 먼저 정하고 정답표를 만든 뒤, 가장 단순한 baseline으로 95%를 측정했다. 평가셋이 쉬웠다는 점을 확인해서 확장하고, 한 번에 하나씩 바꿔 가며 개선하는 단계로 넘어간다.</p>
+</div>

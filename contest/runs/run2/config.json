@@ -1,0 +1,10 @@
+{
+ "run": "run2",
+ "chunks": "chunks_v1.jsonl",
+ "n_chunks": 641,
+ "method": "rerank_named",
+ "embed_model": "intfloat/multilingual-e5-small",
+ "rerank_model": null,
+ "top_k": 5,
+ "seconds": 375
+}
