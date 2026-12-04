@@ -1,0 +1,16 @@
+{
+ "run": "run16",
+ "llm_model": "claude-haiku-5-5",
+ "candidates": "기존 LLM 순위 상위 12 + 약관 용어 검색어 3개 Hybrid 상위 6씩 + 안내 자료 소속별 상위 2 (최대 36)",
+ "quote": "후보마다 소속 표시, 자료 지시어 규칙. 인용 최대 5개 × 3번(후보 순서 섞음), 같은 위치 묶어 1/순위 합",
+ "layout": [
+  "qq",
+  "b1",
+  "qq",
+  "qq",
+  "qq"
+ ],
+ "override": "chunks_v3_n50:5",
+ "tokens_in": 10577325,
+ "tokens_out": 1126317
+}

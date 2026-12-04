@@ -33,7 +33,7 @@ from search import retrieve
 
 # 키 이름은 ANTHROPIC_API_KEY. 환경변수에 없으면 프로젝트 .env의 같은 이름 항목을 이 프로세스에만 넘긴다.
 if not os.environ.get("ANTHROPIC_API_KEY"):
-    _k = dotenv_values(Path(__file__).with_name(".env")).get("ANTHROPIC_API_KEY")
+    _k = dotenv_values(Path(__file__).resolve().parent.parent / ".env").get("ANTHROPIC_API_KEY")
     if _k:
         os.environ["ANTHROPIC_API_KEY"] = _k
 

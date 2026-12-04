@@ -1,0 +1,17 @@
+{
+ "run": "run12",
+ "from": "run10 순위·passage",
+ "llm_model": "claude-haiku-5-5",
+ "quote": "상위 12개 passage에서 근거 인용 최대 5개 × 3번(후보 순서 섞음), 같은 위치끼리 묶어 1/순위 합",
+ "layout": [
+  "qq",
+  "b1",
+  "qq",
+  "qq",
+  "qq"
+ ],
+ "layout_note": "qq = 인용 창 250자 + 다음 인용 창으로 500자, b1 = 기존 순위 passage 통째",
+ "override": "chunks_v3_n50:5",
+ "tokens_in": 5080467,
+ "tokens_out": 994125
+}

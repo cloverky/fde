@@ -17,7 +17,7 @@ from dotenv import load_dotenv
 
 from .prompts import SYSTEM_PROMPT
 
-load_dotenv(Path(__file__).parent.parent / ".env")
+load_dotenv(Path(__file__).resolve().parents[2] / ".env")   # 저장소 최상위 .env
 
 MODEL = "claude-haiku-5-5"
 client = anthropic.AsyncAnthropic(api_key=os.environ["ANTHROPIC_API_KEY"])

@@ -22,8 +22,10 @@ from llm_rerank import LLM_EFFORT, LLM_PASSES, _llm_order  # noqa: E402
 from retriever import Retriever  # noqa: E402
 
 CHUNKS = os.environ.get("CHUNKS", "chunks_v1")   # 청크 파일 이름 (chunks_v2 등)
-CACHE = HERE / "cache" if CHUNKS == "chunks_v1" else HERE / "cache" / CHUNKS
-N_CAND, N_BGE_HYBRID = 30, 12
+N_CAND, N_BGE_HYBRID = int(os.environ.get("N_CAND", "30")), 12   # Hybrid 후보 수
+_sub = CHUNKS + (f"_n{N_CAND}" if N_CAND != 30 else "")
+CACHE = HERE / "cache" if _sub == "chunks_v1" else HERE / "cache" / _sub
+QIDS = os.environ.get("QIDS")   # 이 json 파일(질문 id 목록)에 있는 질문만 실행
 BGE = "BAAI/bge-reranker-v2-m3"
 
 
@@ -48,6 +50,9 @@ def stage_llm(name, r, qs):
     out_p = CACHE / f"{name}_llm.json"
     cache = load(out_p)
     passes = int(os.environ.get("LLM_PASSES", "3"))
+    if QIDS:
+        keep = set(json.load(open(HERE / QIDS, encoding="utf-8")))
+        qs = [q for q in qs if q["id"] in keep]
     todo = [q for q in qs if len(cache.get(q["id"], {}).get("orders", [])) < passes]
     print(f"[llm] {name}: {len(todo)}/{len(qs)}문항, {passes}번씩, effort {LLM_EFFORT}", flush=True)
 

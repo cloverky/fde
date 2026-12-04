@@ -1,0 +1,26 @@
+{
+ "run_id": "20261201-171840",
+ "note": "v2: 결론 미루지 않기·근거 5줄·날짜 계산 금지·인사 의도·인용 검증 2-gram 90% / 채점기 쪽번호 메타데이터 반영",
+ "config": {
+  "model": "claude-haiku-5-5",
+  "effort": "low",
+  "thinking": "off",
+  "rerank": "Hybrid+mmarco",
+  "window_turns": 3
+ },
+ "summary": {
+  "turns": 36,
+  "status_acc": 0.972,
+  "cite_hit": 0.935,
+  "answer_score": 1.387,
+  "answer_2pt": 0.452,
+  "rewrite_acc": 0.95,
+  "cite_valid": 0.979,
+  "sec_mean": 15.483,
+  "sec_p90": 18.2,
+  "cache_read_ratio": 0.719,
+  "tokens_in": 1655267,
+  "tokens_out": 77691
+ },
+ "wall_sec": 262
+}

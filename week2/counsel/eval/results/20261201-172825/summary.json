@@ -1,0 +1,26 @@
+{
+ "run_id": "20261201-172825",
+ "note": "v4: v3 + effort medium",
+ "config": {
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "thinking": "off",
+  "rerank": "Hybrid+mmarco",
+  "window_turns": 3
+ },
+ "summary": {
+  "turns": 36,
+  "status_acc": 1.0,
+  "cite_hit": 0.968,
+  "answer_score": 1.452,
+  "answer_2pt": 0.484,
+  "rewrite_acc": 1.0,
+  "cite_valid": 0.982,
+  "sec_mean": 15.217,
+  "sec_p90": 18.7,
+  "cache_read_ratio": 0.731,
+  "tokens_in": 1715674,
+  "tokens_out": 75127
+ },
+ "wall_sec": 251
+}

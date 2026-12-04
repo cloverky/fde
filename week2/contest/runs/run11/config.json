@@ -1,0 +1,8 @@
+{
+ "run": "run11",
+ "from": "run10 순위·passage",
+ "llm_model": "claude-haiku-5-5",
+ "quote": "상위 8개 passage에서 근거 문장 인용 최대 3개 (effort high)",
+ "passage1": "인용 창 [250, 250]자를 이어 붙임, 2~5위는 run10 1~4위",
+ "override": "chunks_v3_n50:5"
+}

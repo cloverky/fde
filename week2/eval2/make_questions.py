@@ -28,7 +28,7 @@ MODEL = "claude-haiku-5-5"
 
 sys.stdout.reconfigure(encoding="utf-8")
 if not os.environ.get("ANTHROPIC_API_KEY"):
-    k = dotenv_values(ROOT / ".env").get("ANTHROPIC_API_KEY")
+    k = dotenv_values(ROOT.parent / ".env").get("ANTHROPIC_API_KEY")
     if k:
         os.environ["ANTHROPIC_API_KEY"] = k
 

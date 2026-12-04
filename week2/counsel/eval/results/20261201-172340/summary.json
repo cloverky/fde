@@ -1,0 +1,26 @@
+{
+ "run_id": "20261201-172340",
+ "note": "v3: 일상어→약관 용어 매핑, 계약 항상 조회, 판정에서 계약으로 알 수 있는 조건은 판단",
+ "config": {
+  "model": "claude-haiku-5-5",
+  "effort": "low",
+  "thinking": "off",
+  "rerank": "Hybrid+mmarco",
+  "window_turns": 3
+ },
+ "summary": {
+  "turns": 36,
+  "status_acc": 0.972,
+  "cite_hit": 0.968,
+  "answer_score": 1.355,
+  "answer_2pt": 0.452,
+  "rewrite_acc": 1.0,
+  "cite_valid": 0.96,
+  "sec_mean": 15.608,
+  "sec_p90": 19.9,
+  "cache_read_ratio": 0.689,
+  "tokens_in": 1729704,
+  "tokens_out": 75365
+ },
+ "wall_sec": 246
+}

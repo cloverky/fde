@@ -1,0 +1,26 @@
+{
+ "run_id": "20261201-171035",
+ "note": "v1 기준선: Hybrid+mmarco, effort low, thinking off",
+ "config": {
+  "model": "claude-haiku-5-5",
+  "effort": "low",
+  "thinking": "off",
+  "rerank": "Hybrid+mmarco",
+  "window_turns": 3
+ },
+ "summary": {
+  "turns": 36,
+  "status_acc": 0.917,
+  "cite_hit": 0.871,
+  "answer_score": 1.032,
+  "answer_2pt": 0.194,
+  "rewrite_acc": 1.0,
+  "cite_valid": 0.887,
+  "sec_mean": 15.236,
+  "sec_p90": 18.9,
+  "cache_read_ratio": 0.704,
+  "tokens_in": 1654720,
+  "tokens_out": 72103
+ },
+ "wall_sec": 249
+}

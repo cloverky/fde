@@ -1,0 +1,5 @@
+﻿run_id,note,model,effort,thinking,rerank,window_turns,turns,status_acc,cite_hit,answer_score,answer_2pt,rewrite_acc,cite_valid,sec_mean,sec_p90,cache_read_ratio,tokens_in,tokens_out
+20261201-171035,"v1 기준선: Hybrid+mmarco, effort low, thinking off",claude-haiku-5-5,low,off,Hybrid+mmarco,3,36,0.917,0.871,1.032,0.194,1.0,0.887,15.236,18.9,0.704,1654720,72103
+20261201-171840,v2: 결론 미루지 않기·근거 5줄·날짜 계산 금지·인사 의도·인용 검증 2-gram 90% / 채점기 쪽번호 메타데이터 반영,claude-haiku-5-5,low,off,Hybrid+mmarco,3,36,0.972,0.935,1.387,0.452,0.95,0.979,15.483,18.2,0.719,1655267,77691
+20261201-172340,"v3: 일상어→약관 용어 매핑, 계약 항상 조회, 판정에서 계약으로 알 수 있는 조건은 판단",claude-haiku-5-5,low,off,Hybrid+mmarco,3,36,0.972,0.968,1.355,0.452,1.0,0.96,15.608,19.9,0.689,1729704,75365
+20261201-172825,v4: v3 + effort medium,claude-haiku-5-5,medium,off,Hybrid+mmarco,3,36,1.0,0.968,1.452,0.484,1.0,0.982,15.217,18.7,0.731,1715674,75127

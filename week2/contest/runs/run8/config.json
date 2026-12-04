@@ -1,0 +1,8 @@
+{
+ "run": "run8",
+ "from": "run7",
+ "chunks": "chunks_v3.jsonl",
+ "llm_model": "claude-haiku-5-5",
+ "llm_passes": 3,
+ "hedge": "Top-5의 표 청크 바로 뒤에 같은 위치 PDF 원문(pymupdf blocks, 꼬리말 제외) 500자 창 삽입 (Docling passage와 bigram 80% 이상 겹치면 생략)"
+}

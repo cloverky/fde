@@ -1,0 +1,14 @@
+{
+ "run": "run9",
+ "chunks": "chunks_v3.jsonl",
+ "candidates": "Hybrid 30 (특약명 필터)",
+ "llm_model": "claude-haiku-5-5",
+ "llm_effort": "high",
+ "llm_passes": 3,
+ "aggregate": "1/순위 합 (1회차 Hybrid 순서, 이후 후보 순서 섞음)",
+ "dedup": "앞 순위와 2-gram 80% 이상 겹치면 제외",
+ "passage_expand": "run4 방식 500자",
+ "tokens_in_cumulative": 11212863,
+ "tokens_out_cumulative": 398064,
+ "override": "49문항은 cache/chunks_v3_n50 (Hybrid 후보 50개, LLM 5번 합산) 사용: 3번 순위의 1위가 엇갈린 질문"
+}

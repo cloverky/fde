@@ -16,7 +16,7 @@ LLM_N = int(os.environ.get("LLM_N", "30"))
 LLM_EFFORT = os.environ.get("LLM_EFFORT", "low")
 LLM_PASSES = int(os.environ.get("LLM_PASSES", "1"))   # 후보 순서를 섞어 LLM을 몇 번 돌릴지
 if not os.environ.get("ANTHROPIC_API_KEY"):
-    k = dotenv_values(Path(__file__).resolve().parent.parent / ".env").get("ANTHROPIC_API_KEY")
+    k = dotenv_values(Path(__file__).resolve().parents[2] / ".env").get("ANTHROPIC_API_KEY")
     if k:
         os.environ["ANTHROPIC_API_KEY"] = k
 

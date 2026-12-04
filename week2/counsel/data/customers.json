@@ -1,0 +1,51 @@
+{
+  "C001": {
+    "customer_id": "C001",
+    "contractor": "김*진",
+    "insured": {"name": "김*우", "birth": "2017-03", "age": 9, "relation": "자녀"},
+    "product": "ThePride신한우리아이치아보험PlusⅢ(무배당, 갱신형)",
+    "contract_date": "2024-05-10",
+    "renewal": "10년 갱신형",
+    "payment_status": "정상 납입 (월납)",
+    "riders": [
+      {"name": "크라운치료보장특약A10", "start": "2024-05-10"},
+      {"name": "보철치료보장특약A10", "start": "2024-05-10"}
+    ],
+    "underwriting": "표준체",
+    "claims": [
+      {"date": "2025-08-14", "type": "충전치료(레진)", "paid": true}
+    ]
+  },
+  "C002": {
+    "customer_id": "C002",
+    "contractor": "이*희",
+    "insured": {"name": "이*준", "birth": "2012-11", "age": 14, "relation": "자녀"},
+    "product": "ThePride신한우리아이치아보험PlusⅢ(무배당, 갱신형)",
+    "contract_date": "2026-02-01",
+    "renewal": "10년 갱신형",
+    "payment_status": "정상 납입 (월납)",
+    "riders": [
+      {"name": "특정임플란트치조골이식술치료보장특약A10", "start": "2026-02-01"},
+      {"name": "특정신체부위·질병보장제한부 인수특약", "start": "2026-02-01", "condition": "하악 좌측 어금니 부위 2년 부담보"}
+    ],
+    "underwriting": "특정신체부위·질병보장제한부 인수",
+    "claims": []
+  },
+  "C003": {
+    "customer_id": "C003",
+    "contractor": "박*수",
+    "insured": {"name": "박*아", "birth": "2020-07", "age": 6, "relation": "자녀"},
+    "product": "ThePride신한우리아이치아보험PlusⅢ(무배당, 갱신형)",
+    "contract_date": "2025-09-20",
+    "renewal": "10년 갱신형",
+    "payment_status": "2026-10 회차부터 미납 (납입최고 진행 중)",
+    "riders": [
+      {"name": "보험금 대리청구 지정서비스특약Ⅱ", "start": "2025-09-20"},
+      {"name": "신한단체취급보험료할인특약Ⅱ", "start": "2025-09-20"}
+    ],
+    "underwriting": "표준체",
+    "claims": [
+      {"date": "2026-03-02", "type": "치아 홈메우기(실란트)", "paid": true}
+    ]
+  }
+}

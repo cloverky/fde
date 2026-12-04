@@ -30,7 +30,7 @@ OUT_NAME = os.environ.get("EVAL_OUT", "eval_set.json")
 TYPES = ["일상 표현", "특약 지정", "숫자·기간", "조건·예외", "분류표"]
 sys.stdout.reconfigure(encoding="utf-8")
 if not os.environ.get("ANTHROPIC_API_KEY"):
-    k = dotenv_values(HERE.parent / ".env").get("ANTHROPIC_API_KEY")
+    k = dotenv_values(HERE.parent.parent / ".env").get("ANTHROPIC_API_KEY")
     if k:
         os.environ["ANTHROPIC_API_KEY"] = k
 

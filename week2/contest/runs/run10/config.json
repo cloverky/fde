@@ -1,0 +1,9 @@
+{
+ "run": "run10",
+ "from": "run9 (같은 순위)",
+ "chunks": "chunks_v3.jsonl",
+ "llm_model": "claude-haiku-5-5",
+ "llm_passes": 3,
+ "override": "chunks_v3_n50:5",
+ "passage": "청크 원문에서 마크다운 기호(표 칸 구분·채움 공백, 구분선, #, 목록 -)와 겹친 공백만 지우고 같은 조항 뒤·앞으로 500자까지 채움"
+}
